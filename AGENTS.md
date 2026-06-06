@@ -41,3 +41,29 @@ This is a full-stack internal operations automation platform: users run onboarde
 - **Vertical slices and ready-to-paste agent prompts:** `docs/agent_implementation_plan.md` (one plan per session, in dependency order).
 - **Per-slice notes template:** `docs/slices/_template.md` (copy when documenting a slice).
 - **Model and reasoning tier guide:** `docs/agent_implementation_plan.md` §4 (match model to slice complexity; security/concurrency → higher reasoning).
+
+## Cursor Cloud specific instructions
+
+### First-time / VM setup
+
+1. Copy env: `cp .env.example .env`
+2. **Clear `DB_URL` in `.env` for local Docker dev.** If `DB_URL` is set (the example includes a placeholder Atlas URI), `backend/config/settings.py` overrides `MONGO_URI` and the API will try Atlas instead of the compose `mongo` service. After changing `.env`, recreate the API container: `docker compose up -d --force-recreate api`.
+3. Docker is required for Mongo + API (`docker compose up`). The frontend runs separately with `npm run dev` from `frontend/`.
+4. System packages needed on a fresh Ubuntu VM: `python3.12-venv`, Docker CE (+ `fuse-overlayfs`, `iptables-legacy`). Start `dockerd` if systemd does not (Cloud Agent VMs): `sudo dockerd &`.
+
+### Running services
+
+| Service | Command | URL |
+|---------|---------|-----|
+| Mongo + API | `sudo docker compose up -d` (from repo root) | API: http://127.0.0.1:8000 |
+| Frontend | `cd frontend && npm run dev -- --host 0.0.0.0` | http://127.0.0.1:5173 (proxies `/api` and `/ws`) |
+
+Vite binds to IPv6 `::1` by default; use `--host 0.0.0.0` if `curl http://127.0.0.1:5173` fails.
+
+### Tests
+
+`pytest` is documented but **no test modules exist yet** in the repo; `pytest` exits with code 5 (no tests collected). Use `/api/health` and the dev-only `POST /api/execute` route (or the UI catalog) to smoke-test.
+
+### Script execution in Docker
+
+The API container does not mount `samples/` or the repo root. POC `POST /api/execute` paths must exist **inside** the container filesystem (e.g. `docker cp samples/hello.py workspace-api-1:/tmp/hello.py`) or run the backend locally with `python run.py` for host-path scripts.
