@@ -1,0 +1,42 @@
+# Parameter config for the hello-py intent (Plan 2.2).
+intent_id: hello-py
+script_id: hello-py
+
+positional_params:
+  - name
+
+parameters:
+  name:
+    param_name: name
+    param_type: string
+    param_display_name: Name
+    param_display_type: text
+    param_mandatory: true
+    param_placeholder: Enter a name
+    param_default: world
+    param_desc: Who to greet
+    param_regex: '^[a-zA-Z][a-zA-Z0-9_-]{0,31}$'
+    positional: true
+
+  tone:
+    param_name: tone
+    param_type: string
+    param_display_name: Tone
+    param_display_type: select
+    param_mandatory: false
+    param_default: friendly
+    param_desc: Greeting style
+    param_choices:
+      - friendly
+      - formal
+      - casual
+    positional: false
+
+form_parameters:
+  - name
+  - tone
+
+param_env_defaults:
+  dev: {}
+  uat: {}
+  prod: {}

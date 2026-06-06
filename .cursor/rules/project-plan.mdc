@@ -1,0 +1,28 @@
+---
+description: Treat docs/project_plan.md as architecture source of truth
+alwaysApply: true
+---
+
+# Project plan is source of truth
+
+Before proposing architecture, storage, roles, workflows, or other product decisions, read `docs/project_plan.md`.
+
+The user maintains this file over time. Treat it as the current intended design unless they explicitly choose to diverge.
+
+## When decisions differ from the plan
+
+If an implementation or recommendation would contradict the plan:
+
+1. State what the plan says
+2. State what we are doing instead and why
+3. Ask whether to update `docs/project_plan.md` — do not silently contradict the plan
+
+## Related design docs
+
+Cross-check when relevant:
+
+- `docs/db_setup.md` — MongoDB collections and fields
+- `docs/work flow.md` — WebSocket and execution flow
+- `backend/onboarding/*.py` — module-level design notes (e.g. script storage in `script.py`)
+
+If module comments or other docs conflict with `project_plan.md`, flag the conflict and prefer the plan unless the user directs otherwise.
